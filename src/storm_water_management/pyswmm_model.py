@@ -146,8 +146,6 @@ def load_basins(
             "Effective rainfall values in the summary must be finite and non-negative."
         )
     if effective_rainfall_mm is not None:
-        if not math.isfinite(effective_rainfall_mm) or effective_rainfall_mm < 0:
-            raise ValueError("Effective rainfall must be finite and non-negative.")
         rainfall_mm = effective_rainfall_mm
     elif rainfall_depths:
         rainfall_mm = float(np.median(rainfall_depths)) * 1000.0
@@ -193,8 +191,6 @@ def select_storage_basins(
     boundary, it is sent to a separate external-runoff catchment. Retained
     basin links are collapsed across omitted nodes to the next retained basin.
     """
-    if minimum_area_m2 < 0 or not math.isfinite(minimum_area_m2):
-        raise ValueError("Minimum modeled basin area must be finite and non-negative.")
     by_id = {basin.basin_id: basin for basin in basins}
     retained = {
         basin.basin_id

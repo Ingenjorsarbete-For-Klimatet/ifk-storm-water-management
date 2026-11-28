@@ -6,7 +6,6 @@ import math
 from contextlib import ExitStack
 from pathlib import Path
 
-import numpy as np
 import rasterio
 from pyproj import Transformer
 from rasterio.mask import mask
@@ -185,24 +184,10 @@ def effective_rainfall_m(
     """Return event rainfall remaining after the uniform infiltration loss.
 
     Without an infiltration capacity, an unspecified ``infiltration_fraction``
-    falls back to the shared ``DEFAULT_INFILTRATION_FRACTION``.
+    falls back to the shared ``DEFAULT_INFILTRATION_FRACTION``. Parameter
+    ranges are guaranteed by ``AnalysisConfig``.
     """
-    if not np.isfinite(rainfall_mm) or rainfall_mm < 0:
-        raise ValueError("Rainfall depth must be a finite, non-negative value.")
     if infiltration_capacity_mm_h is not None:
-        if (
-            not np.isfinite(infiltration_capacity_mm_h)
-            or infiltration_capacity_mm_h < 0
-        ):
-            raise ValueError("Infiltration capacity must be finite and non-negative.")
-        if (
-            rainfall_duration_hours is None
-            or not np.isfinite(rainfall_duration_hours)
-            or rainfall_duration_hours <= 0
-        ):
-            raise ValueError(
-                "A positive rainfall duration is required with an infiltration capacity."
-            )
         infiltrated_mm = infiltration_capacity_mm_h * rainfall_duration_hours
     else:
         fraction = (
@@ -210,8 +195,6 @@ def effective_rainfall_m(
             if infiltration_fraction is None
             else infiltration_fraction
         )
-        if not np.isfinite(fraction) or not 0 <= fraction <= 1:
-            raise ValueError("The infiltration fraction must be between 0 and 1.")
         infiltrated_mm = rainfall_mm * fraction
     return max(0.0, rainfall_mm - infiltrated_mm) / 1000.0
 
