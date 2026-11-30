@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DownloadConfig + AnalysisConfig + PySwmmConfig Diagram</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true});</script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+h1 { color: #333; border-bottom: 3px solid #006699; padding-bottom: 10px; }
+h2 { color: #555; margin-top: 30px; }
+h2 + p { color: #666; font-style: italic; margin: 10px 0; }
+h4 { color: #666; margin-top: 20px; }
+table.dataframe { border-collapse: collapse; width: 100%; margin: 20px 0; background-color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+table.dataframe thead { background-color: #006699; color: white; }
+table.dataframe th { padding: 12px; text-align: left; font-weight: 600; border: none; }
+table.dataframe td { padding: 10px 12px; border-bottom: 1px solid #ddd; }
+table.dataframe tbody tr:hover { background-color: #f5f5f5; }
+table.dataframe tbody tr:last-child td { border-bottom: 2px solid #006699; }
+code { background-color: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: "Courier New", monospace; color: #000; font-weight: bold; }
+.mermaid { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin: 20px 0; }
+</style>
+</head>
+<body>
+<center><h1>DownloadConfig + AnalysisConfig + PySwmmConfig Diagram</h1></center>
+<center><div class="mermaid">
+classDiagram
+class DownloadConfig {
+    name      : str
+    center_lon: Optional[float]
+    center_lat: Optional[float]
+    radius_km : float
+    bbox      : Optional[tuple[float, float, float, float]]
+    output_dir: Optional[Path]
+    collection: str
+}
+style DownloadConfig fill: #DDEDFF, stroke: #000, stroke-width: 1px, color: #000
+class AnalysisConfig {
+    input_dir                 : Path
+    output_dir                : Path
+    center_lon                : float
+    center_lat                : float
+    output_prefix             : str
+    rainfall_mm               : Optional[float]
+    prepare_basins_only       : bool
+    infiltration_fraction     : Optional[float]
+    infiltration_capacity_mm_h: Optional[float]
+    rainfall_duration_hours   : Optional[float]
+    minimum_depression_depth_m: float
+    minimum_basin_area_m2     : float
+    west_km                   : float
+    east_km                   : float
+    north_km                  : float
+    south_km                  : float
+    buffer_west_km            : float
+    buffer_east_km            : float
+    buffer_north_km           : float
+    buffer_south_km           : float
+    dry_run                   : bool
+}
+style AnalysisConfig fill: #DDEDFF, stroke: #000, stroke-width: 1px, color: #000
+class PySwmmConfig {
+    effective_rainfall_mm        : float
+    duration_hours               : float
+    drain_hours                  : float
+    report_interval_minutes      : int
+    minimum_storage_basin_area_m2: float
+    spill_channel_width_m        : float
+    spill_channel_roughness      : float
+    overwrite                    : bool
+}
+style PySwmmConfig fill: #DDEDFF, stroke: #000, stroke-width: 1px, color: #000
+</div></center>
+<h1>DownloadConfig + AnalysisConfig + PySwmmConfig - Model Descriptions</h1>
+<h2>DownloadConfig</h2>
+<p>Inputs for downloading elevation tiles for a study area.</p>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Field</th>
+      <th>Type</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>name</code></td>
+      <td>str</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>center_lon</code></td>
+      <td>Optional[float]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>center_lat</code></td>
+      <td>Optional[float]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>radius_km</code></td>
+      <td>float</td>
+      <td><code>10.0</code></td>
+    </tr>
+    <tr>
+      <td><code>bbox</code></td>
+      <td>Optional[tuple[float, float, float, float]]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>output_dir</code></td>
+      <td>Optional[Path]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>collection</code></td>
+      <td>str</td>
+      <td><code>dtm-cog</code></td>
+    </tr>
+  </tbody>
+</table>
+<h2>AnalysisConfig</h2>
+<p>Inputs and options for one location-independent terrain analysis.</p>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Field</th>
+      <th>Type</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>input_dir</code></td>
+      <td>Path</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>output_dir</code></td>
+      <td>Path</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>center_lon</code></td>
+      <td>float</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>center_lat</code></td>
+      <td>float</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>output_prefix</code></td>
+      <td>str</td>
+      <td><code>analysis</code></td>
+    </tr>
+    <tr>
+      <td><code>rainfall_mm</code></td>
+      <td>Optional[float]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>prepare_basins_only</code></td>
+      <td>bool</td>
+      <td><code>False</code></td>
+    </tr>
+    <tr>
+      <td><code>infiltration_fraction</code></td>
+      <td>Optional[float]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>infiltration_capacity_mm_h</code></td>
+      <td>Optional[float]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>rainfall_duration_hours</code></td>
+      <td>Optional[float]</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>minimum_depression_depth_m</code></td>
+      <td>float</td>
+      <td><code>0.02</code></td>
+    </tr>
+    <tr>
+      <td><code>minimum_basin_area_m2</code></td>
+      <td>float</td>
+      <td><code>5.0</code></td>
+    </tr>
+    <tr>
+      <td><code>west_km</code></td>
+      <td>float</td>
+      <td><code>2.0</code></td>
+    </tr>
+    <tr>
+      <td><code>east_km</code></td>
+      <td>float</td>
+      <td><code>2.0</code></td>
+    </tr>
+    <tr>
+      <td><code>north_km</code></td>
+      <td>float</td>
+      <td><code>2.0</code></td>
+    </tr>
+    <tr>
+      <td><code>south_km</code></td>
+      <td>float</td>
+      <td><code>2.0</code></td>
+    </tr>
+    <tr>
+      <td><code>buffer_west_km</code></td>
+      <td>float</td>
+      <td><code>1.0</code></td>
+    </tr>
+    <tr>
+      <td><code>buffer_east_km</code></td>
+      <td>float</td>
+      <td><code>1.0</code></td>
+    </tr>
+    <tr>
+      <td><code>buffer_north_km</code></td>
+      <td>float</td>
+      <td><code>1.0</code></td>
+    </tr>
+    <tr>
+      <td><code>buffer_south_km</code></td>
+      <td>float</td>
+      <td><code>1.0</code></td>
+    </tr>
+    <tr>
+      <td><code>dry_run</code></td>
+      <td>bool</td>
+      <td><code>False</code></td>
+    </tr>
+  </tbody>
+</table>
+<h2>PySwmmConfig</h2>
+<p>Inputs and options for one location-independent conceptual SWMM run.</p>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Field</th>
+      <th>Type</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>effective_rainfall_mm</code></td>
+      <td>float</td>
+      <td><code>100.0</code></td>
+    </tr>
+    <tr>
+      <td><code>duration_hours</code></td>
+      <td>float</td>
+      <td><code>0.5</code></td>
+    </tr>
+    <tr>
+      <td><code>drain_hours</code></td>
+      <td>float</td>
+      <td><code>0.5</code></td>
+    </tr>
+    <tr>
+      <td><code>report_interval_minutes</code></td>
+      <td>int</td>
+      <td><code>5</code></td>
+    </tr>
+    <tr>
+      <td><code>minimum_storage_basin_area_m2</code></td>
+      <td>float</td>
+      <td><code>50.0</code></td>
+    </tr>
+    <tr>
+      <td><code>spill_channel_width_m</code></td>
+      <td>float</td>
+      <td><code>1.0</code></td>
+    </tr>
+    <tr>
+      <td><code>spill_channel_roughness</code></td>
+      <td>float</td>
+      <td><code>0.03</code></td>
+    </tr>
+    <tr>
+      <td><code>overwrite</code></td>
+      <td>bool</td>
+      <td><code>False</code></td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
