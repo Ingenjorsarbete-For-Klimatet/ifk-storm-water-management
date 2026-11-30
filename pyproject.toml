@@ -17,7 +17,7 @@ dependencies = [
     "numpy",
     "pyproj==3.7.1",
     "matplotlib==3.10.3",
-    "geopandas==1.1.2",
+    "geopandas~=1.2",
     "pyogrio==0.13.0",
     "fiona==1.10.1",
     "whitebox==2.3.6",
@@ -25,6 +25,8 @@ dependencies = [
     "rasterio==1.4.3",
     "scipy",
     "pyswmm>=2.2,<3",
+    "pydantic>=2,<3",
+    "ifk-lantmateriet",
     "pydantic>=2,<3",
 ]
 
@@ -64,3 +66,6 @@ pydocstyle.convention = "google"
 
 [tool.mypy]
 ignore_missing_imports = true
+
+[tool.uv.sources]
+ifk-lantmateriet = { git = "https://github.com/Ingenjorsarbete-For-Klimatet/ifk-lantmateriet.git", rev = "ca61360" }
