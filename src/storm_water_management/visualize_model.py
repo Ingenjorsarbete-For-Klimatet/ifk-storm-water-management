@@ -2,10 +2,8 @@
 
 from pathlib import Path
 
-from pydantic_visualizer import PydanticVisualizer
-
 from config import AnalysisConfig, DownloadConfig, PySwmmConfig
-
+from pydantic_visualizer import PydanticVisualizer
 
 if __name__ == "__main__":
     visualizer = PydanticVisualizer()
