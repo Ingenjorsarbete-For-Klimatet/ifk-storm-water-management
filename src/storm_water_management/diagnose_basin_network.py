@@ -25,15 +25,13 @@ import rasterio.transform
 
 def _config_defaults(module_name: str) -> dict:
     """Read default threshold values from AnalysisConfig, if it defines them."""
-    import dataclasses
-
     package = module_name.rsplit(".", 1)[0]
     try:
         config = importlib.import_module(f"{package}.config")
         return {
-            f.name: f.default
-            for f in dataclasses.fields(config.AnalysisConfig)
-            if f.default is not dataclasses.MISSING
+            name: field.get_default()
+            for name, field in config.AnalysisConfig.model_fields.items()
+            if not field.is_required()
         }
     except Exception:  # config unavailable: fall back to the built-in defaults
         return {}

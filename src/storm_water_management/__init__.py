@@ -5,7 +5,7 @@ spill network from a DEM, screens rainfall storage and spill volumes, and can
 build a conceptual SWMM model of the basin network. The public entry points
 are re-exported here; the modules behind them are:
 
-* ``config``: input dataclasses for each workflow.
+* ``config``: input models for each workflow.
 * ``elevation_download``: DEM tile download from Lantmateriet's STAC API.
 * ``terrain``: raster and terrain processing steps.
 * ``basin_network``: depression labelling, spill topology, storage/spill

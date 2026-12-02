@@ -188,10 +188,6 @@ def label_depression_components(
     reaches ``minimum_area_m2``. Returns an int32 label grid (zero is
     background) and a per-label cell count.
     """
-    if minimum_depth_m < 0 or minimum_area_m2 < 0 or label_epsilon_m < 0:
-        raise ValueError(
-            "Basin depth, area and epsilon thresholds must be non-negative."
-        )
     depression_mask = valid & (depression_depth > label_epsilon_m)
     labels, component_count = ndimage.label(
         depression_mask, structure=np.ones((3, 3), dtype=np.uint8)
