@@ -27,7 +27,6 @@ dependencies = [
     "pyswmm>=2.2,<3",
     "pydantic>=2,<3",
     "ifk-lantmateriet",
-    "pydantic>=2,<3",
 ]
 
 [project.optional-dependencies]
