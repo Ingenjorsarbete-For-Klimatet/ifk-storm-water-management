@@ -6,7 +6,6 @@ from __future__ import annotations
 # ruff: noqa: E402, I001
 
 import sys
-from dataclasses import replace
 from pathlib import Path
 from typing import Literal
 
@@ -90,16 +89,17 @@ def run_pipeline(
 
     terrain_config = analysis
     if scenario == "pyswmm":
-        terrain_config = replace(
-            analysis,
-            rainfall_mm=None,
-            prepare_basins_only=True,
-            infiltration_fraction=None,
-            infiltration_capacity_mm_h=None,
-            rainfall_duration_hours=None,
+        terrain_config = analysis.model_copy(
+            update={
+                "rainfall_mm": None,
+                "prepare_basins_only": True,
+                "infiltration_fraction": None,
+                "infiltration_capacity_mm_h": None,
+                "rainfall_duration_hours": None,
+            }
         )
     else:
-        terrain_config = replace(analysis, prepare_basins_only=False)
+        terrain_config = analysis.model_copy(update={"prepare_basins_only": False})
 
     stage_number = 2 if download else 1
     print(f"[{stage_number}] Prepare terrain and basin outputs")

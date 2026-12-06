@@ -37,6 +37,16 @@
 
 Welcome to ifk-storm-water-management.
 
+## Data model
+
+Generate the configuration model diagram with:
+
+```bash
+uv run --no-project --with 'pydantic-visualizer>=0.5,<1' --with 'pydantic>=2,<3' python src/storm_water_management/visualize_model.py
+```
+
+Open `model_visualization/data_model.html` in a browser. Rendering the diagram requires internet access to load Mermaid.
+
 ## Configuration
 
 When you start a new project, apart from the obvious changes,
